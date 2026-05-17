@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeyShield Awareness Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h2>KeyShield</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Live Exposure Dashboard</h1>
+                <div class="controls">
+                    <span id="status-badge" class="badge stopped">Inactive</span>
+                    <button id="btn-start" class="btn btn-primary"><i class="fa-solid fa-play"></i> Start Monitor</button>
+                    <button id="btn-stop" class="btn btn-danger" disabled><i class="fa-solid fa-stop"></i> Stop</button>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Live Keystrokes -->
+                <div class="card col-span-2">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-keyboard"></i> Live Keystroke Timeline</h3>
+                    </div>
+                    <div class="card-body terminal" id="live-keystrokes">
+                        <span class="blinking-cursor">_</span>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-chart-line"></i> Session Stats</h3>
+                    </div>
+                    <div class="card-body stats-grid">
+                        <div class="stat-box">
+                            <h4>Total Keys</h4>
+                            <p id="stat-total">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>Typing Speed (KPM)</h4>
+                            <p id="stat-speed">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>Sensitive Exposures</h4>
+                            <p id="stat-exposures" class="text-danger">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detections Feed -->
+                <div class="card col-span-3">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-radar"></i> Real-Time Sensitive Data Detection</h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Type</th>
+                                    <th>Confidence</th>
+                                    <th>Window / Context</th>
+                                    <th>Value (Redacted)</th>
+                                    <th>Severity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detections-tbody">
+                                <!-- Detections go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
