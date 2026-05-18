@@ -167,20 +167,19 @@ pip install -r backend/requirements.txt
 
 ```bash
 python backend/main.py
+
+python -m backend.main
 ```
 
 ---
 
-## 5️⃣ Open Frontend
+## 5️⃣ Then Run
 
 Open:
 
 ```bash
-frontend/index.html
+uvicorn backend.main:app --reload
 ```
-
-in your browser.
-
 ---
 
 ## Open the Web Application
@@ -190,8 +189,6 @@ Open your browser and visit:
 ```text
 http://localhost:8000/
 ```
-
-
 * * * * *
 
 Future Improvements Roadmap
